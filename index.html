@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackForge — Indian Startup Tech Stack Advisor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-text">StackForge</span>
+      <span class="logo-dot"></span>
+    </div>
+    <!--<span class="header-tag"></span>-->
+  </header> 
+
+  <!-- MAIN LAYOUT -->
+  <main class="layout">
+
+    <!-- LEFT: INPUT FORM -->
+    <aside class="form-panel">
+      <p class="form-title">Configure your startup</p>
+
+      <!-- Progress dots -->
+      <div class="progress-row" id="progressDots">
+        <span class="pdot" id="pd1"></span>
+        <span class="pdot" id="pd2"></span>
+        <span class="pdot" id="pd3"></span>
+        <span class="pdot" id="pd4"></span>
+      </div>
+
+      <!-- STEP 1: Stage -->
+      <div class="field-group">
+        <label class="field-label">01 — Startup Stage</label>
+        <div class="option-grid cols-1">
+          <button class="option-btn" data-group="stage" data-val="idea">
+            <span class="emoji">💡</span>
+            <span class="btn-main">Idea / Pre-MVP</span>
+            <span class="btn-sub">Building 0→1, &lt;3 months</span>
+          </button>
+          <button class="option-btn" data-group="stage" data-val="mvp">
+            <span class="emoji">🚀</span>
+            <span class="btn-main">MVP / Seed</span>
+            <span class="btn-sub">First users, raising or bootstrapped</span>
+          </button>
+          <button class="option-btn" data-group="stage" data-val="growth">
+            <span class="emoji">📈</span>
+            <span class="btn-main">Growth / Series A</span>
+            <span class="btn-sub">PMF found, scaling fast</span>
+          </button>
+          <button class="option-btn" data-group="stage" data-val="scale">
+            <span class="emoji">🏢</span>
+            <span class="btn-main">Scale / Series B+</span>
+            <span class="btn-sub">100k+ users, complex ops</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Team -->
+      <div class="field-group">
+        <label class="field-label">02 — Engineering Team Size</label>
+        <div class="option-grid cols-2">
+          <button class="option-btn compact" data-group="team" data-val="solo">Solo / 1–2</button>
+          <button class="option-btn compact" data-group="team" data-val="small">Small 3–8</button>
+          <button class="option-btn compact" data-group="team" data-val="medium">Medium 9–25</button>
+          <button class="option-btn compact" data-group="team" data-val="large">Large 25+</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Budget -->
+      <div class="field-group">
+        <label class="field-label">03 — Monthly Infra Budget</label>
+        <div class="option-grid cols-1">
+          <button class="option-btn" data-group="budget" data-val="zero">
+            <span class="btn-main">₹0 – ₹5,000 / mo</span>
+            <span class="btn-sub">Bootstrap / Free tiers only</span>
+          </button>
+          <button class="option-btn" data-group="budget" data-val="low">
+            <span class="btn-main">₹5K – ₹25,000 / mo</span>
+            <span class="btn-sub">Seed / early traction</span>
+          </button>
+          <button class="option-btn" data-group="budget" data-val="mid">
+            <span class="btn-main">₹25K – ₹1.5L / mo</span>
+            <span class="btn-sub">Post-seed, growing</span>
+          </button>
+          <button class="option-btn" data-group="budget" data-val="high">
+            <span class="btn-main">₹1.5L+ / mo</span>
+            <span class="btn-sub">Series A+ infra spend</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Sector -->
+      <div class="field-group">
+        <label class="field-label">04 — Primary Sector</label>
+        <div class="option-grid cols-2">
+          <button class="option-btn compact" data-group="sector" data-val="fintech">💳 Fintech</button>
+          <button class="option-btn compact" data-group="sector" data-val="healthtech">🏥 Healthtech</button>
+          <button class="option-btn compact" data-group="sector" data-val="ecommerce">🛒 E-commerce</button>
+          <button class="option-btn compact" data-group="sector" data-val="saas">⚙️ B2B SaaS</button>
+          <button class="option-btn compact" data-group="sector" data-val="edtech">📚 Edtech</button>
+          <button class="option-btn compact" data-group="sector" data-val="agritech">🌾 Agritech</button>
+        </div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn" disabled>
+        Generate My Stack →
+      </button>
+    </aside>
+
+    <!-- RIGHT: RESULTS -->
+    <section class="result-panel" id="resultPanel">
+
+      <!-- Empty state shown by default -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-glyph"></div>
+        <h2>Your stack lives here</h2>
+        <p>Select your startup's stage, team size, budget, and sector on the left — get a stack built for India's reality, not Silicon Valley's.</p>
+      </div>
+
+      <!-- Results injected here by app.js -->
+      <div class="result-content" id="resultContent"></div>
+
+    </section>
+  </main>
+
+  <!-- Load data first, then app logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
